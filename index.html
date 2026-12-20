@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — Animated Greeting Card</title>
+  <meta name="description" content="Create and share an animated Christmas greeting card with a laughing Santa, surprise cat gift box, snowfall, and blinking lights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Night sky layers -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora aurora-purple"></div>
+    <div class="aurora aurora-teal"></div>
+    <div class="aurora aurora-red"></div>
+  </div>
+  <div id="stars-layer" class="stars-layer" aria-hidden="true"></div>
+  <div class="shooting-stars" aria-hidden="true">
+    <span class="shooting-star s1"></span>
+    <span class="shooting-star s2"></span>
+    <span class="shooting-star s3"></span>
+  </div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <!-- HOME SCREEN -->
+    <section id="home-screen" class="screen glass-card" aria-labelledby="home-title">
+      <div class="lights-garland" aria-hidden="true"></div>
+
+      <h1 id="home-title" class="script-title">Merry Christmas</h1>
+      <p class="subtitle">Create an animated card with Santa &amp; a surprise gift to share on WhatsApp.</p>
+
+      <form id="card-form" class="card-form" novalidate>
+        <div class="field">
+          <label for="to-input">To (receiver's name)</label>
+          <input
+            id="to-input"
+            name="to"
+            type="text"
+            maxlength="24"
+            placeholder="e.g. Maya"
+            autocomplete="off"
+            required
+          />
+          <p id="to-error" class="field-error" role="alert" hidden>Please enter the receiver's name.</p>
+        </div>
+
+        <div class="field">
+          <label for="from-input">From (your name)</label>
+          <input
+            id="from-input"
+            name="from"
+            type="text"
+            maxlength="24"
+            placeholder="Your name"
+            autocomplete="off"
+          />
+        </div>
+
+        <fieldset class="field chips-fieldset">
+          <legend>Choose a message style</legend>
+          <div id="message-chips" class="chips-grid" role="radiogroup" aria-label="Message styles"></div>
+          <p id="chip-preview" class="chip-preview"></p>
+        </fieldset>
+
+        <button id="create-btn" type="submit" class="btn btn-red btn-full">Create card</button>
+      </form>
+    </section>
+
+    <!-- CARD SCREEN -->
+    <section id="card-screen" class="screen glass-card card-screen hidden" aria-labelledby="card-title">
+      <div class="lights-garland" aria-hidden="true"></div>
+
+      <h1 id="card-title" class="script-title card-script-title">Merry Christmas</h1>
+
+      <!-- Stage: Laughing Santa + Gift Box with Cat -->
+      <div class="stage">
+        <!-- SANTA (inline SVG) -->
+        <div class="santa-wrap">
+          <div class="speech-bubble" aria-hidden="true">Ho Ho Ho!</div>
+
+          <svg
+            class="santa-svg"
+            viewBox="0 0 220 245"
+            role="img"
+            aria-label="Laughing Santa Claus waving"
+          >
+            <!-- Whole bouncing/tilting body group -->
+            <g class="santa-body-group">
+              <!-- Back shadow -->
+              <ellipse cx="108" cy="228" rx="64" ry="11" fill="rgba(0,0,0,0.28)" />
+
+              <!-- Boots -->
+              <rect x="70" y="206" width="32" height="20" rx="9" fill="#1e1e26" />
+              <rect x="114" y="206" width="32" height="20" rx="9" fill="#1e1e26" />
+
+              <!-- Right arm (resting near side) -->
+              <g>
+                <path d="M58 144 Q38 158 46 178" fill="none" stroke="#c81e2c" stroke-width="20" stroke-linecap="round" />
+                <circle cx="46" cy="180" r="10" fill="#23232c" />
+                <circle cx="47" cy="171" r="10" fill="#ffffff" />
+              </g>
+
+              <!-- Belly / torso (squashes when laughing) -->
+              <g class="santa-belly">
+                <ellipse cx="108" cy="168" rx="54" ry="48" fill="#d92434" />
+                <!-- Coat vertical white fur trim -->
+                <rect x="100" y="130" width="16" height="82" rx="7" fill="#ffffff" />
+                <!-- Coat bottom trim -->
+                <path d="M56 196 Q108 214 160 196 Q160 212 108 216 Q56 212 56 196 Z" fill="#ffffff" />
+                <!-- Black belt -->
+                <path d="M55 170 Q108 184 161 170 L161 182 Q108 196 55 182 Z" fill="#1f2029" />
+                <!-- Gold belt buckle -->
+                <rect x="94" y="170" width="28" height="22" rx="4" fill="#f5c542" />
+                <rect x="100" y="176" width="16" height="10" rx="2" fill="#1f2029" />
+              </g>
+
+              <!-- Left arm (viewer's right — waves cheerfully!) -->
+              <g class="santa-wave-arm">
+                <path d="M154 142 Q178 124 186 98" fill="none" stroke="#c81e2c" stroke-width="20" stroke-linecap="round" />
+                <circle cx="187" cy="95" r="11" fill="#ffffff" />
+                <circle cx="188" cy="84" r="10.5" fill="#23232c" />
+                <!-- Thumb -->
+                <circle cx="179" cy="86" r="5" fill="#23232c" />
+              </g>
+
+              <!-- Head -->
+              <g class="santa-head">
+                <!-- Ears -->
+                <circle cx="68" cy="96" r="9" fill="#ffd2b4" />
+                <circle cx="148" cy="96" r="9" fill="#ffd2b4" />
+                <!-- Face -->
+                <circle cx="108" cy="96" r="40" fill="#ffd6bc" />
+
+                <!-- Big fluffy white beard -->
+                <path
+                  d="M68 100
+                     C60 128 74 156 108 160
+                     C142 156 156 128 148 100
+                     C142 110 132 108 108 108
+                     C84 108 74 110 68 100 Z"
+                  fill="#ffffff"
+                />
+                <circle cx="80" cy="130" r="14" fill="#ffffff" />
+                <circle cx="136" cy="130" r="14" fill="#ffffff" />
+                <circle cx="96" cy="146" r="15" fill="#ffffff" />
+                <circle cx="120" cy="146" r="15" fill="#ffffff" />
+                <circle cx="108" cy="150" r="16" fill="#ffffff" />
+
+                <!-- Pink cheeks -->
+                <ellipse cx="83" cy="101" rx="8" ry="5.5" fill="#ff8fa3" opacity="0.72" />
+                <ellipse cx="133" cy="101" rx="8" ry="5.5" fill="#ff8fa3" opacity="0.72" />
+
+                <!-- Happy upward arc eyes -->
+                <path d="M84 86 Q92 77 100 86" fill="none" stroke="#2f1c16" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M116 86 Q124 77 132 86" fill="none" stroke="#2f1c16" stroke-width="3.6" stroke-linecap="round" />
+
+                <!-- Eyebrows -->
+                <path d="M82 75 Q92 69 101 75" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+                <path d="M115 75 Q124 69 134 75" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+
+                <!-- Open laughing mouth + pink tongue -->
+                <g class="santa-mouth">
+                  <path d="M94 110 Q108 108 122 110 Q120 132 108 133 Q96 132 94 110 Z" fill="#6b0f1a" />
+                  <ellipse cx="108" cy="126" rx="9" ry="5.5" fill="#ff7b9c" />
+                  <!-- Tiny tooth line -->
+                  <path d="M98 111 Q108 113 118 111" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+
+                <!-- White moustache -->
+                <path d="M108 100 C98 94 82 97 78 107 C88 113 102 109 108 104 Z" fill="#f7f7fb" />
+                <path d="M108 100 C118 94 134 97 138 107 C128 113 114 109 108 104 Z" fill="#f7f7fb" />
+
+                <!-- Round nose -->
+                <circle cx="108" cy="96" r="8" fill="#e95d6a" />
+                <circle cx="105" cy="93" r="2.6" fill="rgba(255,255,255,0.55)" />
+
+                <!-- Red Hat -->
+                <path
+                  d="M66 70
+                     C68 32 108 14 146 28
+                     C158 32 164 46 168 58
+                     L148 70 Z"
+                  fill="#d92434"
+                />
+                <!-- White hat trim -->
+                <rect x="62" y="60" width="92" height="18" rx="9" fill="#ffffff" />
+
+                <!-- Swinging Pom-pom -->
+                <g class="santa-pompom">
+                  <path d="M150 31 Q164 40 169 58" fill="none" stroke="#d92434" stroke-width="11" stroke-linecap="round" />
+                  <circle cx="170" cy="60" r="10.5" fill="#ffffff" />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- GIFT BOX & CAT BUTTON -->
+        <div class="gift-wrap">
+          <button
+            id="gift-btn"
+            class="gift-btn"
+            type="button"
+            aria-label="Open the gift"
+            aria-expanded="false"
+          >
+            <span class="gift-scene">
+              <!-- Gift back interior shadow -->
+              <span class="gift-interior" aria-hidden="true"></span>
+
+              <!-- Orange Cat rising out of the box -->
+              <span class="cat-wrap" aria-hidden="true">
+                <svg class="cat-svg" viewBox="0 0 120 112">
+                  <!-- Head group tilts side to side -->
+                  <g class="cat-head">
+                    <!-- Ears -->
+                    <polygon points="24,48 34,12 52,36" fill="#f28c38" />
+                    <polygon points="31,42 36,22 46,35" fill="#ffb6c1" />
+                    <polygon points="96,48 86,12 68,36" fill="#f28c38" />
+                    <polygon points="89,42 84,22 74,35" fill="#ffb6c1" />
+
+                    <!-- Face -->
+                    <ellipse cx="60" cy="58" rx="37" ry="31" fill="#f59e4b" />
+                    <!-- Forehead stripes -->
+                    <path d="M51 31 Q53 40 50 45" stroke="#c8621d" stroke-width="4" stroke-linecap="round" fill="none" />
+                    <path d="M60 28 L60 44" stroke="#c8621d" stroke-width="4.5" stroke-linecap="round" />
+                    <path d="M69 31 Q67 40 70 45" stroke="#c8621d" stroke-width="4" stroke-linecap="round" fill="none" />
+                    <!-- Side cheek stripes -->
+                    <path d="M25 56 Q33 56 37 58" stroke="#c8621d" stroke-width="3" stroke-linecap="round" fill="none" />
+                    <path d="M26 64 Q33 63 38 64" stroke="#c8621d" stroke-width="3" stroke-linecap="round" fill="none" />
+                    <path d="M95 56 Q87 56 83 58" stroke="#c8621d" stroke-width="3" stroke-linecap="round" fill="none" />
+                    <path d="M94 64 Q87 63 82 64" stroke="#c8621d" stroke-width="3" stroke-linecap="round" fill="none" />
+
+                    <!-- Eyes -->
+                    <circle cx="46" cy="55" r="5.2" fill="#2b1b12" />
+                    <circle cx="44.4" cy="53.4" r="1.9" fill="#ffffff" />
+                    <circle cx="74" cy="55" r="5.2" fill="#2b1b12" />
+                    <circle cx="72.4" cy="53.4" r="1.9" fill="#ffffff" />
+
+                    <!-- Pink cheeks -->
+                    <ellipse cx="36" cy="67" rx="7" ry="4.4" fill="#ff8fa3" opacity="0.72" />
+                    <ellipse cx="84" cy="67" rx="7" ry="4.4" fill="#ff8fa3" opacity="0.72" />
+
+                    <!-- Nose + smile -->
+                    <polygon points="56,63 64,63 60,68" fill="#e06377" />
+                    <path d="M51 71 Q56 76 60 69 Q64 76 69 71" fill="none" stroke="#3e2414" stroke-width="2.4" stroke-linecap="round" />
+
+                    <!-- Whiskers -->
+                    <path d="M22 61 L38 63 M20 68 L37 68 M23 75 L38 72" stroke="#fff7ec" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+                    <path d="M98 61 L82 63 M100 68 L83 68 M97 75 L82 72" stroke="#fff7ec" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+                  </g>
+
+                  <!-- Orange torso peeking above rim -->
+                  <ellipse cx="60" cy="96" rx="28" ry="18" fill="#f28c38" />
+                  <ellipse cx="60" cy="97" rx="16" ry="12" fill="#ffe1bd" />
+
+                  <!-- Paws grabbing the front rim -->
+                  <g class="cat-paws">
+                    <ellipse cx="34" cy="92" rx="11" ry="8.5" fill="#f59e4b" stroke="#c8621d" stroke-width="1.4" />
+                    <path d="M30 92 L30 97 M34 92 L34 98 M38 92 L38 97" stroke="#c8621d" stroke-width="1.4" stroke-linecap="round" />
+                    <ellipse cx="86" cy="92" rx="11" ry="8.5" fill="#f59e4b" stroke="#c8621d" stroke-width="1.4" />
+                    <path d="M82 92 L82 97 M86 92 L86 98 M90 92 L90 97" stroke="#c8621d" stroke-width="1.4" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </span>
+
+              <!-- Gift base box -->
+              <span class="gift-base" aria-hidden="true">
+                <span class="gift-rim"></span>
+                <span class="ribbon-v"></span>
+                <span class="ribbon-h"></span>
+              </span>
+
+              <!-- Gift lid (flies up, away, and fades out completely) -->
+              <span class="gift-lid" aria-hidden="true">
+                <span class="lid-ribbon-v"></span>
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-center"></span>
+              </span>
+            </span>
+            <span class="gift-label">Open the gift</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Greeting text -->
+      <div class="greeting-block">
+        <p class="dear-label">dear</p>
+        <p id="receiver-name" class="receiver-name"></p>
+        <p id="typed-message" class="typed-message" aria-live="polite"></p>
+        <p id="sender-line" class="sender-line"></p>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="card-actions">
+        <button id="whatsapp-btn" type="button" class="btn btn-whatsapp">Share on WhatsApp</button>
+        <button id="copy-btn" type="button" class="btn btn-copy">Copy link</button>
+        <button id="new-card-btn" type="button" class="btn btn-ghost">Send your own</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
